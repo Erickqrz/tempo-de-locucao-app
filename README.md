@@ -11,7 +11,7 @@ Calculadora do tempo de leitura de uma fala, para Windows 10 e 11.
 Marcações como `(Pausa)`, `[Respira]` e `(Off)` não entram na conta. Vírgulas e pontos somam pausas curtas.
 
 ## No Mac (ou em qualquer computador)
-**[Baixar TempoDeLocucao.html](https://github.com/Erickqrz/tempo-de-locucao-app/raw/main/TempoDeLocucao.html)** — depois de baixar, dê dois cliques: abre no navegador (Safari, Chrome…) e funciona offline, igual à versão de Windows.
+**[Baixar TempoDeLocucao-Mac.zip](https://github.com/Erickqrz/tempo-de-locucao-app/raw/main/TempoDeLocucao-Mac.zip)** — o Mac descompacta sozinho; dê dois cliques em **TempoDeLocucao.html**. Abre no navegador (Safari, Chrome…) e funciona offline, igual à versão de Windows.
 
 ## Aviso do Windows
 Na primeira vez, o Windows pode mostrar "O Windows protegeu o computador", porque o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
