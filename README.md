@@ -1,6 +1,10 @@
 # Tempo de Locução
 
-Calculadora do tempo de leitura de uma fala, para Windows 10 e 11.
+Calculadora do tempo de leitura de uma fala.
+
+**Use direto no navegador (e instale como app): https://tempo-de-locucao.netlify.app**
+
+Ou baixe a versão offline para Windows 10 e 11:
 
 ## Como usar
 1. **[Baixar TempoDeLocucao.exe](https://github.com/Erickqrz/tempo-de-locucao-app/raw/main/TempoDeLocucao.exe)** (2,5 MB).
