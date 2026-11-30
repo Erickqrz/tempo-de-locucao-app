@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo de Locução</title>
+<style>
+:root{color-scheme:light;--page:#e6e6ea;--card:#f4f4f6;--pill:#fff;--ink:#141416;--mute:#73737b;--line:#e0e0e5;--pri:#141416;--priInk:#fff}
+:root[data-theme=dark]{color-scheme:dark;--page:#060607;--card:#111113;--pill:#1d1d21;--ink:#f0f0f2;--mute:#8b8b93;--line:#25252a;--pri:#3d5afe;--priInk:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;user-select:none}
+.app{min-height:100%;padding:14px;display:flex}
+.panel{flex:1;background:var(--card);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:12px}
+.top h1{margin:0;font-size:20px;font-weight:700;flex:1;letter-spacing:-.01em}
+.logo{width:28px;height:28px;flex:none}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--pill);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13px}
+button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.icon{width:36px;height:36px;padding:0;display:grid;place-items:center}
+.icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+textarea{width:100%;flex:1;min-height:180px;resize:none;border:1px solid var(--line);background:var(--pill);border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.55;user-select:text}
+textarea:focus{outline:none;border-color:var(--pri)}
+.lang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.lang b{color:var(--ink)}
+select{border:1px solid var(--line);background:var(--pill);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.box{background:var(--pill);border-radius:18px;padding:12px 14px}
+.box small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.box .t{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+.box .s{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.box.main{background:var(--pri);color:var(--priInk)}
+.box.main small,.box.main .s{color:inherit;opacity:.75}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hint{font-size:12px;color:var(--mute)}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app"><div class="panel">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="7" fill="var(--ink)"/><g stroke="var(--card)" stroke-width="1.8" stroke-linecap="round"><path d="M6 10.5v3M9 8v8M12 6v12M15 9v6M18 11v2"/></g></svg>
+    <h1>Tempo de Locução</h1>
+    <button class="icon" id="clear" title="Limpar texto" aria-label="Limpar texto"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+    <button class="icon" id="theme" title="Modo claro/escuro" aria-label="Alternar modo claro e escuro"></button>
+  </div>
+  <textarea id="txt" placeholder="Cole aqui só a fala. Marcações como (Pausa), [Respira] e (Off) não contam." autofocus></textarea>
+  <div class="lang">
+    <span id="det">Idioma detectado: <b>—</b></span>
+    <select id="sel" aria-label="Idioma">
+      <option value="auto">Automático</option>
+      <option value="pt">Português</option><option value="es">Espanhol</option><option value="en">Inglês</option>
+      <option value="fr">Francês</option><option value="it">Italiano</option><option value="de">Alemão</option>
+    </select>
+  </div>
+  <div class="res">
+    <div class="box"><small>Lento</small><div class="t" id="slow">0:00</div><div class="s" id="slowS">0,0 s</div></div>
+    <div class="box main"><small>Normal</small><div class="t" id="norm">0:00</div><div class="s" id="normS">0,0 s</div></div>
+    <div class="box"><small>Rápido</small><div class="t" id="fast">0:00</div><div class="s" id="fastS">0,0 s</div></div>
+  </div>
+  <div class="stats"><span>Palavras <b id="w">0</b></span><span>Sílabas <b id="sy">0</b></span><span>Pausas <b id="pa">0</b></span></div>
+  <div class="hint">Estimativa por sílabas, ajustada ao ritmo de cada idioma.</div>
+</div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const NAMES={pt:'Português',es:'Espanhol',en:'Inglês',fr:'Francês',it:'Italiano',de:'Alemão'};
+const RATE={pt:5.2,es:6.0,en:4.2,fr:5.6,it:5.8,de:4.4};
+const STOP={pt:'o os não você com uma mas está é ele ela eu do da em que de para muito também isso',es:'el los las que es por para con una pero está y muy yo del qué también esto',en:'the and you is to of it that i in for with this are was',fr:'le les et est vous je pas une pour dans que qui ce sur',it:'il gli che è non per una con sono della questo anche',de:'der die und ist nicht ich ein eine zu mit das auch sie'};
+const SPEED={slow:.83,norm:1,fast:1.17};
+const root=document.documentElement;
+const sun='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(t){root.dataset.theme=t;$('#theme').innerHTML=t==='dark'?sun:moon;try{localStorage.setItem('tl-theme',t)}catch(e){}}
+let t0='light';try{t0=localStorage.getItem('tl-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+setTheme(t0);
+$('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+function clean(t){return String(t).replace(/\([^)]*\)|\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim()}
+function detect(t){const w=' '+t.toLowerCase().replace(/[^\p{L}\s]/gu,' ').replace(/\s+/g,' ')+' ';let best='pt',bs=0;
+  for(const k in STOP){let s=0;for(const sw of STOP[k].split(' '))s+=w.split(' '+sw+' ').length-1;if(s>bs){bs=s;best=k}}
+  if(!bs){if(/[ñ¿¡]/.test(t))return 'es';if(/[ãõç]/.test(t))return 'pt';if(/[äöüß]/.test(t))return 'de'}
+  return best}
+function syl(word,lg){const w=word.toLowerCase();if(!w)return 0;if(/^\d+$/.test(w))return w.length*2;
+  const g=w.match(/[aeiouyáéíóúâêôãõàèìòùäöüëïœ]+/g);let n=g?g.length:1;if(lg==='en'&&/[^aeiou]e$/.test(w)&&n>1)n--;return Math.max(1,n)}
+const fmtS=n=>n.toFixed(1).replace('.',',')+' s';
+const fmtM=n=>{const s=Math.round(n);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function calc(){
+  const t=clean($('#txt').value);
+  const auto=t?detect(t):null;
+  $('#det').innerHTML='Idioma detectado: <b></b>';$('#det b').textContent=auto?NAMES[auto]:'—';
+  const lg=$('#sel').value==='auto'?(auto||'pt'):$('#sel').value;
+  const words=t?t.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)):[];
+  let s=0;for(const w of words)s+=syl(w.replace(/[^\p{L}\d]/gu,''),lg);
+  const pc=t?(t.match(/[,;:]/g)||[]).length:0,pp=t?(t.match(/[.!?…]+/g)||[]).length:0;
+  const pauseSec=pc*.25+pp*.45;
+  for(const k in SPEED){const sec=s?s/(RATE[lg]*SPEED[k])+pauseSec/SPEED[k]:0;$('#'+k).textContent=fmtM(sec);$('#'+k+'S').textContent=fmtS(sec)}
+  $('#w').textContent=words.length;$('#sy').textContent=s;$('#pa').textContent=pc+pp;
+}
+$('#txt').addEventListener('input',calc);
+$('#sel').addEventListener('change',calc);
+$('#clear').onclick=()=>{$('#txt').value='';calc();$('#txt').focus()};
+calc();
+}
+</script>
+</body>
+</html>
