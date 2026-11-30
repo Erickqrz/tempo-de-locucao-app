@@ -3,7 +3,7 @@
 Calculadora do tempo de leitura de uma fala, para Windows 10 e 11.
 
 ## Como usar
-1. Baixe **TempoDeLocucao.exe** (na aba *Releases*).
+1. **[Baixar TempoDeLocucao.exe](https://github.com/Erickqrz/tempo-de-locucao-app/raw/main/TempoDeLocucao.exe)** (2,5 MB).
 2. Dê dois cliques. Não precisa instalar.
 3. Cole a fala. O programa detecta o idioma e mostra o tempo em três ritmos: **lento, normal e rápido**.
 4. Se o idioma vier errado, escolha na lista: Português, Espanhol, Inglês, Francês, Italiano ou Alemão.
