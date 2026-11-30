@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tempo de Locução</title>
 <meta name="description" content="Calculadora de tempo de locução: cole a fala e veja o tempo em lento, normal e rápido. Detecta o idioma.">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Locução">
 <style>
 :root{color-scheme:light;--page:#e6e6ea;--card:#f4f4f6;--pill:#fff;--ink:#141416;--mute:#73737b;--line:#e0e0e5;--pri:#141416;--priInk:#fff}
 :root[data-theme=dark]{color-scheme:dark;--page:#060607;--card:#111113;--pill:#1d1d21;--ink:#f0f0f2;--mute:#8b8b93;--line:#25252a;--pri:#3d5afe;--priInk:#fff}
@@ -113,5 +117,6 @@ $('#clear').onclick=()=>{$('#txt').value='';calc();$('#txt').focus()};
 calc();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

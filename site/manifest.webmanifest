@@ -1,0 +1,14 @@
+{
+  "name": "Tempo de Locução",
+  "short_name": "Locução",
+  "description": "Cole a fala e veja o tempo em lento, normal e rápido.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e6e6ea",
+  "theme_color": "#141416",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
